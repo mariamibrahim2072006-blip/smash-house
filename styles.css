@@ -419,12 +419,14 @@ input[type=date]{color-scheme:dark}
 @media (max-width:760px){
   .burger-btn{display:block}
   .nav{
-    position:fixed;inset:74px 0 0 0;flex-direction:column;align-items:stretch;gap:0;
+    position:fixed;top:74px;left:0;right:0;
+    height:calc(100vh - 74px);height:calc(100dvh - 74px);
+    flex-direction:column;align-items:stretch;gap:0;
     padding:14px var(--pad) 26px;background:var(--ink);
     border-bottom:1px solid var(--brass-soft);
     transform:translateY(-120%);opacity:0;pointer-events:none;
     transition:transform .4s var(--ease),opacity .3s var(--ease);
-    max-height:100%;overflow-y:auto;
+    overflow-y:auto;
   }
   body.nav-open .nav{transform:none;opacity:1;pointer-events:auto}
   .nav a{padding:16px 0;border-bottom:1px solid rgba(200,169,106,.14);font-size:13px;letter-spacing:.2em}
