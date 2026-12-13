@@ -119,7 +119,7 @@
     else cart.push({ id: id, qty: 1 });
     save();
     paint();
-    toast(find(id).name + " added");
+    if (!drawer.classList.contains("is-open")) toast(find(id).name + " added");
   }
 
   function setQty(id, delta) {
