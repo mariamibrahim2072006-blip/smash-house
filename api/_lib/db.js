@@ -98,6 +98,13 @@ async function init() {
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
   )`;
+  await sql`CREATE TABLE IF NOT EXISTS smash.request_log (
+    id bigserial PRIMARY KEY,
+    ip_hash text NOT NULL,
+    scope text NOT NULL,
+    at timestamptz NOT NULL DEFAULT now()
+  )`;
+  await sql`CREATE INDEX IF NOT EXISTS request_log_idx ON smash.request_log (ip_hash, scope, at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS orders_created_idx ON smash.orders (created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS bookings_date_idx ON smash.bookings (booking_date, booking_time)`;
 

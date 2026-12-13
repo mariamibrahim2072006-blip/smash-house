@@ -1,6 +1,7 @@
 const { ready, getSql } = require('./_lib/db');
 const { json, fail, body, normalizePhone, cleanText, cairoToday } = require('./_lib/http');
 const { isAuthed } = require('./_lib/auth');
+const { honeypotTripped, rateLimited } = require('./_lib/guard');
 
 const STATUSES = ['pending', 'confirmed', 'seated', 'completed', 'cancelled', 'no_show'];
 const TIMES = [];
@@ -37,6 +38,10 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'POST') {
       const b = await body(req);
+      if (honeypotTripped(b)) return fail(res, 400, 'That booking could not be sent. Please try again.');
+      if (await rateLimited(sql, req, 'booking', 8, 10)) {
+        return fail(res, 429, 'Too many booking requests from this connection. Please try again in a few minutes.');
+      }
       const name = cleanText(b.name, 80);
       const phone = normalizePhone(b.phone);
       const party = Math.floor(Number(b.party));

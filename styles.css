@@ -457,3 +457,6 @@ input[type=date]{color-scheme:dark}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* honeypot field: hidden from people, visible to bots */
+.hp-field { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }

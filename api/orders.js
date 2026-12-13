@@ -1,6 +1,7 @@
 const { ready, getSql } = require('./_lib/db');
 const { json, fail, body, normalizePhone, cleanText } = require('./_lib/http');
 const { isAuthed } = require('./_lib/auth');
+const { honeypotTripped, rateLimited } = require('./_lib/guard');
 
 const DELIVERY_FEE = 25;
 const STATUSES = ['new', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
@@ -36,6 +37,10 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'POST') {
       const b = await body(req);
+      if (honeypotTripped(b)) return fail(res, 400, 'That order could not be sent. Please try again.');
+      if (await rateLimited(sql, req, 'order', 8, 10)) {
+        return fail(res, 429, 'Too many orders from this connection. Please try again in a few minutes.');
+      }
       const name = cleanText(b.name, 80);
       const phone = normalizePhone(b.phone);
       const fulfilment = b.mode === 'pickup' ? 'pickup' : 'delivery';

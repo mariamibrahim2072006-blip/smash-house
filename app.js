@@ -256,7 +256,8 @@
       phone: phone.value.trim(),
       mode: mode,
       address: mode === "delivery" ? address.value.trim() : "",
-      items: cart.map(function (l) { return { id: l.id, qty: l.qty }; })
+      items: cart.map(function (l) { return { id: l.id, qty: l.qty }; }),
+      hp: $("#coHp") ? $("#coHp").value : ""
     }).then(function (payload) {
       var order = payload.order || {};
       $("#doneRef").textContent = order.ref;
@@ -336,7 +337,8 @@
       phone: phone.value.trim(),
       party: Number(guests.value),
       date: dateInput.value,
-      time: timeSelect.value
+      time: timeSelect.value,
+      hp: $("#bkHp") ? $("#bkHp").value : ""
     }).then(function () {
       var d = new Date(dateInput.value + "T12:00:00");
       var nice = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
