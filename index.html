@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smash House — Burgers, smashed to order</title>
+<meta name="description" content="Smash House: beef burgers, chicken burgers, fries and drinks. Smashed to order in Maadi, Cairo." />
+<meta name="theme-color" content="#0E0E0F" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0F'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23C8A96A' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="Smash House, back to top">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-word">Smash<em>House</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#craft">The craft</a>
+      <a href="#story">Our story</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <button class="btn btn-line nav-cta" type="button" data-open-cart>Order <span class="cart-count" data-cart-count>0</span></button>
+    </nav>
+    <button class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Maadi, Cairo <span class="dot">·</span> Smashed to order</p>
+        <h1>The burger,<br /><span class="brass">done properly.</span></h1>
+        <p class="hero-lede">
+          Beef, chicken, fries, drinks. That is the whole menu, and every plate on it
+          is built the same night it is served. No freezers, no shortcuts, no second page.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#book">Book a table</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>100%</strong><span>fresh beef, ground daily</span></li>
+          <li><strong>48h</strong><span>brioche, baked in house</span></li>
+          <li><strong>12</strong><span>minutes, patty to plate</span></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <div class="frame">
+          <img src="assets/hero.jpg" alt="Double smash burger with melted cheddar on a black plate" width="1800" height="2250" fetchpriority="high" />
+        </div>
+        <div class="hero-tag">
+          <span class="tag-label">House favourite</span>
+          <span class="tag-name">The Double</span>
+          <span class="tag-price">195 EGP</span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#menu" aria-label="Scroll to the menu"><span></span>Scroll</a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Smashed to order</span><span class="sep">✦</span>
+      <span>100% fresh beef</span><span class="sep">✦</span>
+      <span>Buns baked daily</span><span class="sep">✦</span>
+      <span>No freezers</span><span class="sep">✦</span>
+      <span>Smashed to order</span><span class="sep">✦</span>
+      <span>100% fresh beef</span><span class="sep">✦</span>
+      <span>Buns baked daily</span><span class="sep">✦</span>
+      <span>No freezers</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <section class="section menu-section" id="menu">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">The menu</p>
+        <h2>Four things, <span class="brass">done right</span></h2>
+        <p class="section-lede">Beef burgers, chicken burgers, fries and drinks. Pick a filter, build an order, and it goes straight to the kitchen.</p>
+      </header>
+
+      <div class="filters reveal" role="tablist" aria-label="Menu categories">
+        <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="beef">Beef</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="chicken">Chicken</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="fries">Fries</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="drinks">Drinks</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section class="section craft" id="craft">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">The craft</p>
+        <h2>Pressed on a <span class="brass">hot flat-top</span></h2>
+        <p class="section-lede">A smash burger is not a thin burger. It is a patty pressed hard on cast iron so the edges lace and crisp while the middle stays juicy.</p>
+      </header>
+      <div class="craft-grid">
+        <article class="craft-card reveal">
+          <div class="craft-media"><img src="assets/grill.jpg" alt="Patties searing on a flat-top grill" loading="lazy" /></div>
+          <span class="step">01</span>
+          <h3>Ground that morning</h3>
+          <p>Chuck and short rib, coarse ground in house. Salted on the flat-top, never before.</p>
+        </article>
+        <article class="craft-card reveal">
+          <div class="craft-media"><img src="assets/fire.jpg" alt="Burger over an open flame" loading="lazy" /></div>
+          <span class="step">02</span>
+          <h3>Sixty seconds a side</h3>
+          <p>Pressed once, flipped once. Cheddar goes on while it is still sizzling so it melts into the crust.</p>
+        </article>
+        <article class="craft-card reveal">
+          <div class="craft-media"><img src="assets/beef-deluxe.jpg" alt="Finished burger with fries on a slate board" loading="lazy" /></div>
+          <span class="step">03</span>
+          <h3>Straight to the table</h3>
+          <p>Toasted brioche, pickles, house sauce. Twelve minutes from the flat-top to your plate.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-media reveal">
+        <img class="story-img-a" src="assets/neon.jpg" alt="Hands holding a burger in front of the Smash House neon sign" loading="lazy" />
+        <img class="story-img-b" src="assets/room.jpg" alt="The dining room at Smash House" loading="lazy" />
+      </div>
+      <div class="story-copy reveal">
+        <p class="eyebrow">Our story</p>
+        <h2>One counter, <span class="brass">one obsession</span></h2>
+        <p>Smash House started as a six-seat counter with a single flat-top and a queue that ran past the door. The idea was narrow on purpose: get beef and chicken burgers exactly right, fry the potatoes twice, and pour the drinks properly.</p>
+        <p>Years later the room is bigger, the flat-top is wider, and the menu is still four pages long in our heads: beef, chicken, fries, drinks. If it is not on that list, it does not belong on the pass.</p>
+        <blockquote>
+          <p>"We would rather do four things every day than forty things once."</p>
+          <cite>Hassan, head of the pass</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">Reviews</p>
+        <h2>What people <span class="brass">come back for</span></h2>
+      </header>
+      <div class="review-grid">
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"The Double is the best burger I have had in Cairo. The bun alone is worth the trip."</p>
+          <span class="review-by">Nour H. <em>· regular since opening</em></span>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Booked for six on a Friday, table was ready on time and the food came in twelve minutes flat."</p>
+          <span class="review-by">Karim S. <em>· table for six</em></span>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Truffle fries and the hot honey chicken. That is the order. Do not overthink it."</p>
+          <span class="review-by">Salma M. <em>· delivery regular</em></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section book" id="book">
+    <div class="wrap book-grid">
+      <div class="book-copy reveal">
+        <p class="eyebrow">Book a table</p>
+        <h2>Hold a <span class="brass">table</span></h2>
+        <p>Tables of two to eight. We keep the room warm and the music low, so book ahead on a Thursday or a Friday night.</p>
+        <dl class="book-facts">
+          <div><dt>Hours</dt><dd>Every day, 12:00 PM — 1:00 AM</dd></div>
+          <div><dt>Seats</dt><dd>2 to 8 per booking</dd></div>
+          <div><dt>Hold time</dt><dd>15 minutes past your slot</dd></div>
+        </dl>
+      </div>
+      <form class="panel form reveal" id="bookForm" novalidate>
+        <div class="field">
+          <label for="bkName">Name</label>
+          <input id="bkName" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+          <span class="err" data-err-for="bkName"></span>
+        </div>
+        <div class="field">
+          <label for="bkPhone">Phone</label>
+          <input id="bkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01X XXX XXXX" />
+          <span class="err" data-err-for="bkPhone"></span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bkDate">Date</label>
+            <input id="bkDate" name="date" type="date" required />
+            <span class="err" data-err-for="bkDate"></span>
+          </div>
+          <div class="field">
+            <label for="bkTime">Time</label>
+            <select id="bkTime" name="time" required>
+              <option value="">Pick a time</option>
+            </select>
+            <span class="err" data-err-for="bkTime"></span>
+          </div>
+          <div class="field">
+            <label for="bkGuests">Guests</label>
+            <select id="bkGuests" name="guests" required>
+              <option value="">How many</option>
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+            <span class="err" data-err-for="bkGuests"></span>
+          </div>
+        </div>
+        <button class="btn btn-solid wide" type="submit">Confirm booking</button>
+        <div class="confirm" id="bookConfirm" hidden>
+          <span class="confirm-mark" aria-hidden="true">✓</span>
+          <div>
+            <h3>Table held</h3>
+            <p id="bookConfirmText"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-media reveal">
+        <img src="assets/room.jpg" alt="Smash House dining room at night" loading="lazy" />
+      </div>
+      <div class="visit-copy reveal">
+        <p class="eyebrow">Visit</p>
+        <h2>Find the <span class="brass">counter</span></h2>
+        <address>
+          14 Road 231, Degla<br />
+          Maadi, Cairo
+        </address>
+        <ul class="hours">
+          <li><span>Sunday — Thursday</span><span>12:00 PM — 1:00 AM</span></li>
+          <li><span>Friday — Saturday</span><span>12:00 PM — 2:00 AM</span></li>
+          <li><span>Kitchen closes</span><span>30 minutes before</span></li>
+        </ul>
+        <div class="visit-actions">
+          <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=Road+231%2C+Degla%2C+Maadi%2C+Cairo" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-ghost" href="#book">Book a table</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div>
+        <p class="brand-word">Smash<em>House</em></p>
+        <p class="foot-line">Beef, chicken, fries, drinks. Maadi, Cairo.</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#menu">Menu</a>
+      <a href="#craft">The craft</a>
+      <a href="#story">Our story</a>
+      <a href="#book">Book a table</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <p class="foot-copy">© <span id="year">2026</span> Smash House. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="cart-fab" id="cartFab" hidden>
+  <button type="button" data-open-cart>
+    <span class="fab-label">Your order</span>
+    <span class="fab-total" id="fabTotal">0 EGP</span>
+    <span class="fab-count" data-cart-count>0</span>
+  </button>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow">Your order</p>
+      <h2 id="drawerTitle">The bag</h2>
+    </div>
+    <button class="drawer-close" type="button" data-close-cart aria-label="Close order">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="drawer-view" id="cartView">
+      <ul class="cart-items" id="cartItems"></ul>
+      <p class="cart-empty" id="cartEmpty">Nothing in the bag yet. Add a burger from the menu.</p>
+      <div class="cart-total">
+        <span>Subtotal</span><strong id="cartSubtotal">0 EGP</strong>
+      </div>
+      <form class="checkout" id="checkoutForm" novalidate>
+        <div class="toggle" role="group" aria-label="Order type">
+          <button type="button" class="is-active" data-mode="delivery">Delivery</button>
+          <button type="button" data-mode="pickup">Pickup</button>
+        </div>
+        <div class="field">
+          <label for="coName">Name</label>
+          <input id="coName" type="text" autocomplete="name" required placeholder="Your name" />
+          <span class="err" data-err-for="coName"></span>
+        </div>
+        <div class="field">
+          <label for="coPhone">Phone</label>
+          <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01X XXX XXXX" />
+          <span class="err" data-err-for="coPhone"></span>
+        </div>
+        <div class="field" id="addressField">
+          <label for="coAddress">Address</label>
+          <input id="coAddress" type="text" autocomplete="street-address" required placeholder="Street, building, floor" />
+          <span class="err" data-err-for="coAddress"></span>
+        </div>
+        <p class="cart-note" id="deliveryNote">Delivery in Maadi and Degla, 25 EGP, 30–40 minutes.</p>
+        <button class="btn btn-solid wide" type="submit" id="placeOrder">Place order</button>
+      </form>
+    </div>
+    <div class="drawer-view" id="doneView" hidden>
+      <div class="confirm tall">
+        <span class="confirm-mark" aria-hidden="true">✓</span>
+        <div>
+          <h3>Order in the kitchen</h3>
+          <p id="doneText"></p>
+          <p class="done-ref">Order <strong id="doneRef"></strong></p>
+        </div>
+      </div>
+      <button class="btn btn-ghost wide" type="button" id="newOrder">Start another order</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
