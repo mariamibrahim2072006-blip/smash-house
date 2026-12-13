@@ -332,10 +332,13 @@
   function closeNav() {
     document.body.classList.remove("nav-open");
     burger.setAttribute("aria-expanded", "false");
+    if (!drawer.classList.contains("is-open")) document.body.classList.remove("no-scroll");
   }
   burger.addEventListener("click", function () {
     var open = document.body.classList.toggle("nav-open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) document.body.classList.add("no-scroll");
+    else if (!drawer.classList.contains("is-open")) document.body.classList.remove("no-scroll");
   });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
 
