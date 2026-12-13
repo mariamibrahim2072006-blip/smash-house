@@ -72,7 +72,25 @@
     return el;
   }
 
-  MENU.forEach(function (item) { grid.appendChild(dishCard(item)); });
+  var activeFilter = "all";
+
+  function applyFilter() {
+    $$(".dish", grid).forEach(function (card) {
+      card.classList.toggle("is-hidden", activeFilter !== "all" && card.dataset.cat !== activeFilter);
+    });
+  }
+
+  function renderMenu(animate) {
+    grid.innerHTML = "";
+    MENU.forEach(function (item) {
+      var card = dishCard(item);
+      if (!animate) card.classList.add("is-in");
+      grid.appendChild(card);
+    });
+    applyFilter();
+  }
+
+  renderMenu(true);
 
   /* ---------- filters ---------- */
   $$(".filter").forEach(function (btn) {
@@ -83,10 +101,8 @@
       });
       btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
-      var f = btn.dataset.filter;
-      $$(".dish", grid).forEach(function (card) {
-        card.classList.toggle("is-hidden", f !== "all" && card.dataset.cat !== f);
-      });
+      activeFilter = btn.dataset.filter;
+      applyFilter();
     });
   });
 
@@ -229,18 +245,36 @@
     if (count() === 0) { toast("Add something to the bag first"); return; }
     if (!ok) return;
 
-    var total = subtotal() + (mode === "delivery" ? DELIVERY_FEE : 0);
-    var ref = "SH-" + Date.now().toString(36).toUpperCase().slice(-5);
-    $("#doneRef").textContent = ref;
-    $("#doneText").textContent = mode === "delivery"
-      ? "Thanks " + name.value.trim().split(" ")[0] + ". " + money(total) + " due on delivery to " + address.value.trim() + ". We will call " + phone.value.trim() + " when the rider leaves, about 30–40 minutes."
-      : "Thanks " + name.value.trim().split(" ")[0] + ". " + money(total) + " to pay at the counter. Ready for pickup in 15–20 minutes at 14 Road 231, Degla.";
-    $("#cartView").hidden = true;
-    $("#doneView").hidden = false;
-    cart = [];
-    save();
-    paint();
-    drawer.scrollTop = 0;
+    var btn = $("#placeOrder");
+    if (btn.disabled) return;
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Placing order...";
+
+    postJSON("/api/orders", {
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      mode: mode,
+      address: mode === "delivery" ? address.value.trim() : "",
+      items: cart.map(function (l) { return { id: l.id, qty: l.qty }; })
+    }).then(function (payload) {
+      var order = payload.order || {};
+      $("#doneRef").textContent = order.ref;
+      $("#doneText").textContent = mode === "delivery"
+        ? "Thanks " + name.value.trim().split(" ")[0] + ". " + money(order.total) + " due on delivery to " + address.value.trim() + ". We will call " + phone.value.trim() + " when the rider leaves, about 30–40 minutes."
+        : "Thanks " + name.value.trim().split(" ")[0] + ". " + money(order.total) + " to pay at the counter. Ready for pickup in 15–20 minutes at 14 Road 231, Degla.";
+      $("#cartView").hidden = true;
+      $("#doneView").hidden = false;
+      cart = [];
+      save();
+      paint();
+      drawer.scrollTop = 0;
+    }).catch(function (err) {
+      toast(err.message || "Could not place the order. Try again.");
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
   });
 
   $("#newOrder").addEventListener("click", function () {
@@ -292,16 +326,33 @@
     ok = fieldError(guests, guests.value ? "" : "How many guests") && ok;
     if (!ok) return;
 
-    var d = new Date(dateInput.value + "T12:00:00");
-    var nice = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-    var t = timeSelect.options[timeSelect.selectedIndex].textContent;
-    $("#bookConfirmText").textContent =
-      name.value.trim().split(" ")[0] + ", your table for " + guests.value + " is held for " + nice +
-      " at " + t + ". We will text " + phone.value.trim() + " if anything changes.";
-    $("#bookConfirm").hidden = false;
-    $("#bookConfirm").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    e.target.reset();
-    $$(".err").forEach(function (s) { s.textContent = ""; });
+    var form = e.target;
+    var btn = $('button[type="submit"]', form);
+    if (btn && btn.disabled) return;
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Booking..."; }
+
+    postJSON("/api/bookings", {
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      party: Number(guests.value),
+      date: dateInput.value,
+      time: timeSelect.value
+    }).then(function () {
+      var d = new Date(dateInput.value + "T12:00:00");
+      var nice = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      var t = timeSelect.options[timeSelect.selectedIndex].textContent;
+      $("#bookConfirmText").textContent =
+        name.value.trim().split(" ")[0] + ", your table for " + guests.value + " is held for " + nice +
+        " at " + t + ". We will text " + phone.value.trim() + " if anything changes.";
+      $("#bookConfirm").hidden = false;
+      $("#bookConfirm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      form.reset();
+      $$(".err").forEach(function (s) { s.textContent = ""; });
+    }).catch(function (err) {
+      toast(err.message || "Could not book the table. Try again.");
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || "Confirm booking"; }
+    });
   });
 
   /* ---------- toast ---------- */
@@ -360,6 +411,37 @@
     $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  /* ---------- backend ---------- */
+  function postJSON(url, payload) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw new Error(data.error || "Something went wrong. Try again.");
+        return data;
+      });
+    });
+  }
+
+  function syncMenu() {
+    fetch("/api/menu", { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        MENU = data.items.map(function (it) {
+          return { id: it.id, cat: it.category, name: it.name, price: it.price, img: it.image, desc: it.description };
+        });
+        renderMenu(false);
+        cart = cart.filter(function (l) { return find(l.id); });
+        save();
+        paint();
+      })
+      .catch(function () {});
+  }
+
   $("#year").textContent = new Date().getFullYear();
   paint();
+  syncMenu();
 })();

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Smash House · Owner panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<!-- login -->
+<section class="login-wrap" id="loginView" hidden>
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <p class="eyebrow">Smash House</p>
+    <h1>Owner panel</h1>
+    <p class="login-note">Enter the kitchen password to see orders, bookings and the menu.</p>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" id="pw" name="password" autocomplete="current-password" required />
+    </label>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+  </form>
+</section>
+
+<!-- app -->
+<div class="app" id="appView" hidden>
+  <header class="bar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Smash House <em>owner panel</em></h1>
+    </div>
+    <div class="bar-actions">
+      <span class="live" id="liveDot">live</span>
+      <button class="ghost" type="button" id="refreshBtn">Refresh</button>
+      <button class="ghost" type="button" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" role="tab" data-tab="orders">Orders <span class="pill" id="ordersPill">0</span></button>
+    <button class="tab" role="tab" data-tab="bookings">Bookings <span class="pill" id="bookingsPill">0</span></button>
+    <button class="tab" role="tab" data-tab="menu">Menu <span class="pill" id="menuPill">0</span></button>
+  </nav>
+
+  <main class="wrap">
+    <section class="pane" id="pane-orders">
+      <div class="pane-head">
+        <h2>Orders</h2>
+        <select id="orderFilter" class="filter">
+          <option value="all">All orders</option>
+          <option value="new">New</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready">Ready</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div id="ordersList" class="list"></div>
+      <p class="empty" id="ordersEmpty" hidden>No orders yet.</p>
+    </section>
+
+    <section class="pane" id="pane-bookings" hidden>
+      <div class="pane-head">
+        <h2>Table bookings</h2>
+        <select id="bookingFilter" class="filter">
+          <option value="all">All bookings</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="seated">Seated</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="no_show">No show</option>
+        </select>
+      </div>
+      <div id="bookingsList" class="list"></div>
+      <p class="empty" id="bookingsEmpty" hidden>No bookings yet.</p>
+    </section>
+
+    <section class="pane" id="pane-menu" hidden>
+      <div class="pane-head">
+        <h2>Menu &amp; prices</h2>
+        <button class="btn small" type="button" id="addItemBtn">Add item</button>
+      </div>
+
+      <form class="new-item" id="newItemForm" hidden>
+        <div class="grid4">
+          <label class="field"><span>Name</span><input id="niName" required maxlength="80" /></label>
+          <label class="field"><span>Category</span>
+            <select id="niCat">
+              <option value="beef">Beef</option>
+              <option value="chicken">Chicken</option>
+              <option value="fries">Fries</option>
+              <option value="drinks">Drinks</option>
+            </select>
+          </label>
+          <label class="field"><span>Price (EGP)</span><input id="niPrice" type="number" min="0" step="1" required /></label>
+          <label class="field"><span>Image path</span><input id="niImage" placeholder="assets/beef-smash.jpg" /></label>
+        </div>
+        <label class="field"><span>Description</span><input id="niDesc" maxlength="240" /></label>
+        <div class="row-actions">
+          <button class="btn small" type="submit">Save new item</button>
+          <button class="ghost small" type="button" id="cancelNewItem">Cancel</button>
+        </div>
+      </form>
+
+      <div id="menuList" class="menu-table"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>

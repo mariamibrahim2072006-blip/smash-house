@@ -1,0 +1,9 @@
+{
+  "name": "smash-house",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Smash House - burger restaurant site with orders, bookings and menu backend",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
