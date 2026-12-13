@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST') {
       const b = await body(req);
       if (honeypotTripped(b)) return fail(res, 400, 'That booking could not be sent. Please try again.');
-      if (await rateLimited(sql, req, 'booking', 8, 10)) {
+      if (await rateLimited(sql, req, 'booking', 20, 10)) {
         return fail(res, 429, 'Too many booking requests from this connection. Please try again in a few minutes.');
       }
       const name = cleanText(b.name, 80);

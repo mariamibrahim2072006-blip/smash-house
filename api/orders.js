@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST') {
       const b = await body(req);
       if (honeypotTripped(b)) return fail(res, 400, 'That order could not be sent. Please try again.');
-      if (await rateLimited(sql, req, 'order', 8, 10)) {
+      if (await rateLimited(sql, req, 'order', 20, 10)) {
         return fail(res, 429, 'Too many orders from this connection. Please try again in a few minutes.');
       }
       const name = cleanText(b.name, 80);
